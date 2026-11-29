@@ -283,7 +283,9 @@ img {
 .gallery-grid img {
     width: 100%;
     height: 280px;
-    object-fit: cover;\n    border-radius: 8px;\n    cursor: pointer;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
     background: #D2D7D7;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -293,8 +295,25 @@ img {
     box-shadow: 0 10px 25px rgba(53, 71, 81, 0.15);
 }
 
+/* Планшеты */
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gallery-grid img {
+        height: 240px;
+    }
+}
 
-/* ==============================
+/* Телефоны */
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery-grid img {
+        height: 260px;
+    }
+}/* ==============================
    7. СЕКЦИЯ БРОНИРОВАНИЯ
 ============================== */
 
@@ -692,6 +711,7 @@ footer a:hover {
         height: 85px;
     }
 }
+
 
 
 
