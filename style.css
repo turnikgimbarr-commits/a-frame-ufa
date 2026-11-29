@@ -651,6 +651,16 @@ footer a:hover {
 }
 
 @media (max-width: 600px) {
+    .site-header {
+        padding: 15px 6%;
+    }
+    .site-logo img {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+@media (max-width: 600px) {
     .lightbox {
         padding: 50px 40px;
     }
@@ -671,5 +681,6 @@ footer a:hover {
         right: 2px;
     }
 }
+
 
 
