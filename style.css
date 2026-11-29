@@ -4,8 +4,8 @@
 
 * {
     margin: 0;
-    padding: 0;
-    /* box-sizing: border-box; */
+    
+    
 }
 
 html {
@@ -282,11 +282,11 @@ img {
 
 .gallery-grid img {
     width: 100%;
-    height: 220px;
+    height: 280px;
     object-fit: cover;
-    padding: 0;
-    /* box-sizing: border-box; */
-    border-radius: 8px;
+    
+    
+    border-radius: 8px;\n    cursor: pointer;
     background: #D2D7D7;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -392,11 +392,11 @@ footer a:hover {
 
     .gallery-grid img {
     width: 100%;
-    height: 220px;
+    height: 280px;
     object-fit: cover;
-    padding: 0;
-    /* box-sizing: border-box; */
-    border-radius: 8px;
+    
+    
+    border-radius: 8px;\n    cursor: pointer;
     background: #D2D7D7;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -457,11 +457,11 @@ footer a:hover {
 
     .gallery-grid img {
     width: 100%;
-    height: 220px;
+    height: 280px;
     object-fit: cover;
-    padding: 0;
-    /* box-sizing: border-box; */
-    border-radius: 8px;
+    
+    
+    border-radius: 8px;\n    cursor: pointer;
     background: #D2D7D7;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -562,11 +562,11 @@ footer a:hover {
 /* Открытие фотографий на весь экран */
 .gallery-grid img {
     width: 100%;
-    height: 220px;
+    height: 280px;
     object-fit: cover;
-    padding: 0;
-    /* box-sizing: border-box; */
-    border-radius: 8px;
+    
+    
+    border-radius: 8px;\n    cursor: pointer;
     background: #D2D7D7;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -592,7 +592,7 @@ footer a:hover {
     width: auto;
     height: auto;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 8px;\n    cursor: pointer;
 }
 
 .lightbox button {
@@ -704,6 +704,7 @@ footer a:hover {
         height: 85px;
     }
 }
+
 
 
 
