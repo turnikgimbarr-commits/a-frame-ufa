@@ -531,81 +531,89 @@
     </footer>
 
 
-    <script>
-        const galleryPhotos = document.querySelectorAll('.gallery-grid img');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImage = document.getElementById('lightbox-image');
-        const counter = document.getElementById('lightbox-counter');
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryPhotos = document.querySelectorAll('.gallery-grid img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const counter = document.getElementById('lightbox-counter');
 
-        let currentPhoto = 0;
-
-        function showPhoto(index) {
-            currentPhoto = (index + galleryPhotos.length) % galleryPhotos.length;
-
-            lightboxImage.src = galleryPhotos[currentPhoto].src;
-            lightboxImage.alt = galleryPhotos[currentPhoto].alt;
-            counter.textContent = `${currentPhoto + 1} / ${galleryPhotos.length}`;
-
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        galleryPhotos.forEach((photo, index) => {
-            photo.addEventListener('click', () => showPhoto(index));
-        });
-
-        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-
-        document.getElementById('lightbox-prev').addEventListener('click', () => {
-            showPhoto(currentPhoto - 1);
-        });
-
-        document.getElementById('lightbox-next').addEventListener('click', () => {
-            showPhoto(currentPhoto + 1);
-        });
-
-        lightbox.addEventListener('click', (event) => {
-            if (event.target === lightbox) closeLightbox();
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (!lightbox.classList.contains('active')) return;
-
-            if (event.key === 'Escape') closeLightbox();
-            if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
-            if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
-        });
-
-        // Листание фотографий пальцем на телефоне
-        let touchStartX = 0;
-
-        lightbox.addEventListener('touchstart', (event) => {
-            touchStartX = event.changedTouches[0].screenX;
-        }, { passive: true });
-
-        lightbox.addEventListener('touchend', (event) => {
-            const touchEndX = event.changedTouches[0].screenX;
-            const difference = touchEndX - touchStartX;
-
-            if (Math.abs(difference) > 50) {
-                if (difference < 0) {
-                    showPhoto(currentPhoto + 1);
-                } else {
-                    showPhoto(currentPhoto - 1);
-                }
+            if (!galleryPhotos.length || !lightbox || !lightboxImage || !counter) {
+                console.warn('Lightbox elements not found');
+                return;
             }
-        }, { passive: true });
+
+            let currentPhoto = 0;
+
+            function showPhoto(index) {
+                currentPhoto = (index + galleryPhotos.length) % galleryPhotos.length;
+
+                lightboxImage.src = galleryPhotos[currentPhoto].src;
+                lightboxImage.alt = galleryPhotos[currentPhoto].alt;
+                counter.textContent = currentPhoto + 1 + ' / ' + galleryPhotos.length;
+
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            galleryPhotos.forEach((photo, index) => {
+                photo.addEventListener('click', () => showPhoto(index));
+            });
+
+            document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+
+            document.getElementById('lightbox-prev').addEventListener('click', () => {
+                showPhoto(currentPhoto - 1);
+            });
+
+            document.getElementById('lightbox-next').addEventListener('click', () => {
+                showPhoto(currentPhoto + 1);
+            });
+
+            lightbox.addEventListener('click', (event) => {
+                if (event.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (!lightbox.classList.contains('active')) return;
+
+                if (event.key === 'Escape') closeLightbox();
+                if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+                if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+            });
+
+            // Листание фотографий пальцем на телефоне
+            let touchStartX = 0;
+
+            lightbox.addEventListener('touchstart', (event) => {
+                touchStartX = event.changedTouches[0].screenX;
+            }, { passive: true });
+
+            lightbox.addEventListener('touchend', (event) => {
+                const touchEndX = event.changedTouches[0].screenX;
+                const difference = touchEndX - touchStartX;
+
+                if (Math.abs(difference) > 50) {
+                    if (difference < 0) {
+                        showPhoto(currentPhoto + 1);
+                    } else {
+                        showPhoto(currentPhoto - 1);
+                    }
+                }
+            }, { passive: true });
+        });
     </script>
 
 
 </body>
 
 </html>
+
 
 
 
